@@ -23,6 +23,14 @@ import PaginaClassificacoesInternas from "../features/classificacao/internas/Pag
 import AdicionarClassificacaoInterna from "../features/classificacao/internas/AdicionarClassificacaoInterna";
 import AlterarClassificacaoInterna from "../features/classificacao/internas/AlterarClassificacaoInterna";
 import ExcluirClassificacaoInterna from "../features/classificacao/internas/ExcluirClassificacaoInterna";
+import PaginaMidias from "../features/midia/midias/PaginaMidias";
+import AdicionarMidia from "../features/midia/midias/AdicionarMidia";
+import AlterarMidia from "../features/midia/midias/AlterarMidia";
+import ExcluirMidia from "../features/midia/midias/ExcluirMidia";
+import DetalhesMidia from "../features/midia/midias/DetalhesMidia";
+import AdicionarExemplar from "../features/midia/exemplares/AdicionarExemplar";
+import AlterarExemplar from "../features/midia/exemplares/AlterarExemplar";
+import ExcluirExemplar from "../features/midia/exemplares/ExcluirExemplar";
 
 function AppRoutes() {
   return (
@@ -52,6 +60,14 @@ function AppRoutes() {
           <Route path="/adicionar-classificacao-interna" element={<AdicionarClassificacaoInterna />} />
           <Route path="/alterar-classificacao-interna/:id" element={<AlterarClassificacaoInterna />} />
           <Route path="/excluir-classificacao-interna/:id" element={<ExcluirClassificacaoInterna />} />
+          <Route path="/midias" element={<PaginaMidias />} />
+          <Route path="/adicionar-midia" element={<AdicionarMidia />} />
+          <Route path="/alterar-midia/:id" element={<AlterarMidia />} />
+          <Route path="/excluir-midia/:id" element={<ExcluirMidia />} />
+          <Route path="/detalhes-midia/:id" element={<DetalhesMidia />} />
+          <Route path="/adicionar-exemplar/:midiaId" element={<AdicionarExemplar />} />
+          <Route path="/alterar-exemplar/:midiaId/:codigo" element={<AlterarExemplar />} />
+          <Route path="/excluir-exemplar/:midiaId/:codigo" element={<ExcluirExemplar />} />
         </Route>
       </Routes>
     </BrowserRouter>

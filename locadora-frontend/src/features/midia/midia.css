@@ -1,0 +1,18 @@
+/* Estilos do módulo Mídia */
+
+.pagina-midias {
+  background-image: url("/svgs/fundo-plaqueta.svg");
+}
+
+.midia-filtros .form-label {
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+
+.midia-detalhes dt {
+  font-weight: 600;
+}
+
+.midia-detalhes dd {
+  margin-bottom: 0.5rem;
+}
