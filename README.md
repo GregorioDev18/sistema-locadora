@@ -1,4 +1,3 @@
-
 # Sistema de Locadora
 
 Projeto acadêmico de desenvolvimento de um sistema de gerenciamento de locadora.
@@ -42,8 +41,8 @@ Cada módulo possui:
 
 | Módulo       | Responsável | Entidades                                       |
 | ------------- | ------------ | ----------------------------------------------- |
-| locacao       | Integrante 1 | Locacao, ItemLocacao                            |
-| midia         | Integrante 2 | Midia, Exemplar                                 |
+| locacao       | Ana          | Locacao, ItemLocacao                            |
+| midia         | Leticia      | Midia, Exemplar                                 |
 | cliente       | Raissa       | Cliente, Cidade, Estado                         |
 | catalogo      | João Vitor  | Ator, Genero                                    |
 | classificacao | Rebeca       | Tipo, ClassificacaoEtaria, ClassificacaoInterna |
