@@ -126,6 +126,22 @@ header h1 {
   background-image: url("/svgs/fundo-atores.svg");
 }
 
+.pagina-classificacoes {
+  background-image: url("/svgs/main-background.svg");
+}
+
+.pagina-classificacoes-etarias {
+  background-image: url("/svgs/fundo-classificacao.png");
+}
+
+.pagina-tipos {
+  background-image: url("/svgs/fundo-cd-dvd.png");
+}
+
+.pagina-classificacoes-internas {
+  background-image: url("/svgs/fundo-classificao-interna.jpeg");
+}
+
 /* Decoração de fita de filme retrô */
 .retro-card {
   position: relative;
