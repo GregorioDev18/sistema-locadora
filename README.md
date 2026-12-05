@@ -43,9 +43,9 @@ Cada módulo possui:
 | Módulo       | Responsável | Entidades                                       |
 | ------------- | ------------ | ----------------------------------------------- |
 | locacao       | Integrante 1 | Locacao, ItemLocacao                            |
-| midia         | João Vitor  | Midia, Exemplar                                 |
+| midia         | Integrante 2 | Midia, Exemplar                                 |
 | cliente       | Integrante 3 | Cliente, Cidade, Estado                         |
-| catalogo      | Integrante 4 | Ator, Genero                                    |
+| catalogo      | João Vitor  | Ator, Genero                                    |
 | classificacao | Integrante 5 | Tipo, ClassificacaoEtaria, ClassificacaoInterna |
 
 ## Convenções de desenvolvimento
