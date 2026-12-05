@@ -44,9 +44,9 @@ Cada módulo possui:
 | ------------- | ------------ | ----------------------------------------------- |
 | locacao       | Integrante 1 | Locacao, ItemLocacao                            |
 | midia         | Integrante 2 | Midia, Exemplar                                 |
-| cliente       | Integrante 3 | Cliente, Cidade, Estado                         |
+| cliente       | Raissa       | Cliente, Cidade, Estado                         |
 | catalogo      | João Vitor  | Ator, Genero                                    |
-| classificacao | Integrante 5 | Tipo, ClassificacaoEtaria, ClassificacaoInterna |
+| classificacao | Rebeca       | Tipo, ClassificacaoEtaria, ClassificacaoInterna |
 
 ## Convenções de desenvolvimento
 
