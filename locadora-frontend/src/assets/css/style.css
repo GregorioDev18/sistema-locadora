@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Audiowide&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Audiowide&display=swap");
 
 /* Fontes */
 :root {
@@ -17,11 +17,16 @@
   --heading-color: #131212;
   --low-emphasis-text: #9e9e9e;
   --accent-color: #ff0000;
-  --accent-color-hover: #ff2222;
+  --accent-color-hover: #c90b0b;
 }
 
 /* Estilo Geral */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--heading-font);
   color: var(--heading-color);
 }
@@ -33,6 +38,14 @@ a {
 }
 
 a:hover {
+  color: var(--accent-color-hover);
+}
+
+.btn-voltar a {
+  color: var(--text-color-dark);
+}
+
+.btn-voltar a:hover{
   color: var(--accent-color-hover);
 }
 
@@ -58,7 +71,7 @@ a:hover {
 }
 
 header h1 {
-    color: var(--accent-color);
+  color: var(--accent-color);
 }
 
 /* Estrutura padrão das páginas */
@@ -72,15 +85,15 @@ header h1 {
 
 /* Imagens de fundo */
 .pagina-inicio {
-  background-image: url('/svgs/main-background.svg');
+  background-image: url("/svgs/main-background.svg");
 }
 
 .pagina-catalogo {
-  background-image: url('/svgs/fundo-vermelho.svg');
+  background-image: url("/svgs/fundo-vermelho.svg");
 }
 
 .pagina-generos {
-  background-image: url('/svgs/pipoca.svg');
+  background-image: url("/svgs/pipoca.svg");
 }
 
 /* Decoração de fita de filme retrô */
@@ -93,7 +106,7 @@ header h1 {
   width: 17vw;
   aspect-ratio: 397 / 470;
 
-  background-image: url('/svgs/fita.svg');
+  background-image: url("/svgs/fita.svg");
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
