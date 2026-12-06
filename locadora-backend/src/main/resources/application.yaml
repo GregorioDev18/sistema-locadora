@@ -1,22 +1,26 @@
-
 spring:
   application:
     name: locadora-backend
 
   datasource:
-    url: jdbc:mariadb://localhost:3306/locadora
+    url: jdbc:mariadb://localhost:3306/locacao_midias?createDatabaseIfNotExist=true
     username: root
     password:
     driver-class-name: org.mariadb.jdbc.Driver
 
   jpa:
     hibernate:
-      ddl-auto: none
+      ddl-auto: validate
     show-sql: true
     open-in-view: false
     properties:
       hibernate:
         "[format_sql]": true
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: false
+    locations: classpath:db/migration
 
 server:
   port: 8080

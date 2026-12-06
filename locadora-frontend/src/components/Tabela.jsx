@@ -1,13 +1,13 @@
 import BotaoAdicionar from "./BotaoAdicionar";
 import BotaoVoltar from "./BotaoVoltar";
 
-function Tabela({ titulo, colunas, dados, onAlterar, onExcluir }) {
+function Tabela({ titulo, colunas, dados, linkAdicionar, linkVoltar, onAlterar, onExcluir }) {
   return (
     <div className="tabela">
       <div className="card p-3">
         <div className="d-flex mb-3 justify-content-between align-items-center">
           <h2>{titulo}</h2>
-          <BotaoAdicionar link="/"/>
+          <BotaoAdicionar link={linkAdicionar} />
         </div>
 
         <div className="table-responsive">
@@ -56,7 +56,7 @@ function Tabela({ titulo, colunas, dados, onAlterar, onExcluir }) {
             </tbody>
           </table>
         </div>
-        <BotaoVoltar link="/catalogo"/>
+        <BotaoVoltar link={linkVoltar}/>
       </div>
     </div>
   );
