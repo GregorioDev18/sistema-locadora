@@ -1,34 +1,62 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import Tabela from "../../../components/Tabela";
+import { apiRequest } from "../../../services/api";
 
 function PaginaAtores() {
-  const [atores, setAtores] = useState([
-    { id: 1, descricao: "Ação" },
-    { id: 2, descricao: "Comédia" },
-    { id: 3, descricao: "Drama" },
-    { id: 4, descricao: "Terror" },
-  ]);
+  const navigate = useNavigate();
 
-  function alterarAtor(ator) {
-    console.log("Alterar gênero:", ator);
+  const [atores, setAtores] = useState([]);
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState("");
+
+  async function carregarAtores() {
+    try {
+      setErro("");
+      const dados = await apiRequest("/atores");
+      setAtores(dados);
+    } catch (error) {
+      setErro(error.message);
+    } finally {
+      setCarregando(false);
+    }
   }
 
-  function excluirAtor(id) {
-    setAtores((listaAtual) => listaAtual.filter((ator) => ator.id !== id));
+  useEffect(() => {
+    carregarAtores();
+  }, []);
+
+  function alterarAtor(ator) {
+    navigate(`/alterar-ator/${ator.id}`);
+  }
+
+  function excluirAtor(ator) {
+    navigate(`/excluir-ator/${ator.id}`);
   }
 
   return (
     <div className="pagina pagina-atores">
-      <Tabela
-        titulo="Atores"
-        colunas={[
-          { campo: "id", titulo: "ID" },
-          { campo: "descricao", titulo: "Descrição" },
-        ]}
-        dados={atores}
-        onAlterar={alterarAtor}
-        onExcluir={excluirAtor}
-      />
+      {carregando ? (
+        <p className="text-center mt-4">Carregando Atores...</p>
+      ) : erro ? (
+        <div className="alert alert-danger m-4">{erro}</div>
+      ) : (
+        <Tabela
+          titulo="Atores"
+          linkAdicionar="/adicionar-ator"
+          linkVoltar="/catalogo"
+          colunas={[
+            { campo: "id", titulo: "ID" },
+            { campo: "nome", titulo: "Nome" },
+            { campo: "sobrenome", titulo: "Sobrenome" },
+            { campo: "dataEstreia", titulo: "Data de estreia" },
+          ]}
+          dados={atores}
+          onAlterar={alterarAtor}
+          onExcluir={excluirAtor}
+        />
+      )}
     </div>
   );
 }

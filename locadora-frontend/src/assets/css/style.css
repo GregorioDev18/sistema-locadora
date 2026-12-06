@@ -57,7 +57,7 @@ a:hover {
   color: var(--text-color-dark);
 }
 
-.btn-voltar a:hover{
+.btn-voltar a:hover {
   color: var(--accent-color-hover);
 }
 
@@ -79,6 +79,7 @@ a:hover {
   background-color: var(--background-color-dark);
   display: flex;
   align-items: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
   justify-content: center;
 }
 
@@ -106,6 +107,10 @@ header h1 {
 
 .pagina-generos {
   background-image: url("/svgs/pipoca.svg");
+}
+
+.pagina-atores {
+  background-image: url("/svgs/fundo-atores.svg");
 }
 
 /* Decoração de fita de filme retrô */
