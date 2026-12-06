@@ -93,6 +93,11 @@ a:hover {
 
 header h1 {
   color: var(--accent-color);
+  margin-bottom: 0;
+}
+
+.logo {
+  height: 30px;
 }
 
 /* Estrutura padrão das páginas */
@@ -211,4 +216,37 @@ header h1 {
 .tabela .table-responsive {
   max-width: 100%;
   overflow-x: auto;
+}
+
+/* Footer */
+.footer {
+  width: 100%;
+  padding: 1.5rem 1rem;
+  background-color: var(--background-color-dark);
+  color: var(--text-color-light);
+  text-align: center;
+}
+
+.footer .logo {
+  width: 40px;
+  height: 40px;
+}
+
+.footer h3 a {
+  color: var(--accent-color);
+  text-decoration: none;
+}
+
+.footer h3 a:hover {
+  color: var(--accent-color-hover);
+}
+
+.footer p {
+  font-size: 0.85rem;
+  color: var(--low-emphasis-text);
+}
+
+.footer .integrantes {
+  font-size: 0.85rem;
+  color: var(--text-color-light);
 }
