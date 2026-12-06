@@ -5,7 +5,7 @@ Eles estão aqui porque dependem de dados que ainda não existem no projeto.
 
 ## V6__popular_locacoes.sql (módulo locacao, Ana)
 
-Cria 5 locações de exemplo (encerradas, cancelada, em andamento e agendada) com 7 itens.
+Cria 5 locações de exemplo (2 devolvidas, 1 cancelada, 1 em andamento e 1 agendada) com 7 itens.
 
 ### Depende de
 

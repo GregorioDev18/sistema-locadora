@@ -1,11 +1,13 @@
 package com.locadora.locadora_backend.locacao.entity;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 import com.locadora.locadora_backend.cliente.entity.Cliente;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -38,10 +40,21 @@ public class Locacao {
     @JoinColumn(name = "cliente_id", nullable = false)
     private Cliente cliente;
 
-    @OneToMany(mappedBy = "locacao")
+    @OneToMany(mappedBy = "locacao", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ItemLocacao> itens = new ArrayList<>();
 
     public Locacao() {
+    }
+
+    public void adicionarItem(ItemLocacao item) {
+        item.setLocacao(this);
+        itens.add(item);
+    }
+
+    public BigDecimal getValorTotal() {
+        return itens.stream()
+                .map(ItemLocacao::getValor)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
     public Integer getId() {

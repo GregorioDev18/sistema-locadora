@@ -7,7 +7,8 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
 /**
- * Chave composta da tabela item_locacao (locacao_id + exemplar_codigo_interno).
+ * Chave primária composta da tabela item_locacao:
+ * (locacao_id, exemplar_codigo_interno).
  */
 @Embeddable
 public class ItemLocacaoId implements Serializable {
@@ -44,12 +45,8 @@ public class ItemLocacaoId implements Serializable {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-        if (!(o instanceof ItemLocacaoId outro)) {
-            return false;
-        }
+        if (this == o) return true;
+        if (!(o instanceof ItemLocacaoId outro)) return false;
         return Objects.equals(locacaoId, outro.locacaoId)
                 && Objects.equals(exemplarCodigoInterno, outro.exemplarCodigoInterno);
     }

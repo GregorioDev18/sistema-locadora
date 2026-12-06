@@ -17,7 +17,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.locadora.locadora_backend.locacao.dto.LocacaoRequestDTO;
 import com.locadora.locadora_backend.locacao.dto.LocacaoResponseDTO;
-import com.locadora.locadora_backend.locacao.dto.LocacaoResumoDTO;
 import com.locadora.locadora_backend.locacao.service.LocacaoService;
 
 import jakarta.validation.Valid;
@@ -32,14 +31,21 @@ public class LocacaoController {
         this.locacaoService = locacaoService;
     }
 
+    /**
+     * Lista as locações, com filtros opcionais:
+     * clienteId, cliente (nome ou CPF), situacao
+     * (ATIVA, CANCELADA, DEVOLVIDA, AGENDADA, EM_ANDAMENTO, ATRASADA),
+     * dataDe e dataAte (sobre a data de início, formato yyyy-MM-dd).
+     */
     @GetMapping
-    public ResponseEntity<List<LocacaoResumoDTO>> pesquisar(
+    public ResponseEntity<List<LocacaoResponseDTO>> listarTodos(
             @RequestParam(required = false) Integer clienteId,
-            @RequestParam(required = false) Boolean cancelada,
+            @RequestParam(required = false) String cliente,
+            @RequestParam(required = false) String situacao,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dataDe,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dataAte) {
 
-        return ResponseEntity.ok(locacaoService.pesquisar(clienteId, cancelada, dataDe, dataAte));
+        return ResponseEntity.ok(locacaoService.pesquisar(clienteId, cliente, situacao, dataDe, dataAte));
     }
 
     @GetMapping("/{id}")
@@ -48,8 +54,13 @@ public class LocacaoController {
     }
 
     @PostMapping
-    public ResponseEntity<LocacaoResponseDTO> registrar(@Valid @RequestBody LocacaoRequestDTO dto) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(locacaoService.registrar(dto));
+    public ResponseEntity<LocacaoResponseDTO> cadastrar(@Valid @RequestBody LocacaoRequestDTO dto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(locacaoService.cadastrar(dto));
+    }
+
+    @PatchMapping("/{id}/devolver")
+    public ResponseEntity<LocacaoResponseDTO> devolver(@PathVariable Integer id) {
+        return ResponseEntity.ok(locacaoService.devolver(id));
     }
 
     @PatchMapping("/{id}/cancelar")

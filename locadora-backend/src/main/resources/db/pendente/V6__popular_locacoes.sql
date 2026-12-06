@@ -9,7 +9,9 @@
 -- exemplar ou cliente, a migration FALHA (em vez de gravar dados pela metade).
 --
 -- As datas são relativas ao dia em que a migration roda, para ter locações
--- em todas as situações: encerrada, cancelada, em andamento e agendada.
+-- em várias situações: devolvida, cancelada, em andamento e agendada.
+-- (O banco não tem coluna de devolução: a locação aparece como "Devolvida"
+-- quando os exemplares dela já voltaram a ficar disponíveis.)
 
 -- Exemplares usados
 SET @ex1 = (SELECT codigo_interno FROM exemplar ORDER BY codigo_interno LIMIT 1 OFFSET 0);
@@ -31,7 +33,7 @@ SET @valor5 = (SELECT ci.valor_aluguel FROM exemplar e JOIN midia m ON m.id = e.
                JOIN classificacao_interna ci ON ci.id = m.classificacao_interna_id WHERE e.codigo_interno = @ex5);
 
 
--- 1) Ana Souza — ENCERRADA (há 20 dias), 2 itens
+-- 1) Ana Souza — DEVOLVIDA (há 20 dias), 2 itens
 INSERT INTO locacao (data_inicio, data_fim, cancelada, cliente_id) VALUES
 (DATE_SUB(CURDATE(), INTERVAL 20 DAY), DATE_SUB(CURDATE(), INTERVAL 17 DAY), 0,
  (SELECT id FROM cliente WHERE cpf = '526.018.159-06'));
@@ -65,7 +67,7 @@ SET @loc = LAST_INSERT_ID();
 INSERT INTO item_locacao (locacao_id, exemplar_codigo_interno, valor) VALUES
 (@loc, @ex1, @valor1);
 
--- 5) Eduarda Lima — ENCERRADA (há 10 dias), 1 item
+-- 5) Eduarda Lima — DEVOLVIDA (há 10 dias), 1 item
 INSERT INTO locacao (data_inicio, data_fim, cancelada, cliente_id) VALUES
 (DATE_SUB(CURDATE(), INTERVAL 10 DAY), DATE_SUB(CURDATE(), INTERVAL 8 DAY), 0,
  (SELECT id FROM cliente WHERE cpf = '628.194.821-12'));

@@ -1,4 +1,4 @@
-/* Estilos do módulo Locações */
+/* Estilos do módulo Locação */
 
 .pagina-locacoes {
   background-image: url("/svgs/fundo-caveira.svg");
@@ -18,11 +18,26 @@
   margin-bottom: 0.5rem;
 }
 
-.locacao-exemplares {
-  background-color: rgba(0, 0, 0, 0.03);
+.locacao-secao {
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+}
+
+.locacao-lista-midias {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.locacao-midia-ativa {
+  outline: 2px solid var(--accent-color);
+  outline-offset: -2px;
 }
 
 .locacao-total {
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-family: var(--heading-font);
+  font-size: 1.4rem;
+}
+
+.locacao-exemplar {
+  min-width: 70px;
 }

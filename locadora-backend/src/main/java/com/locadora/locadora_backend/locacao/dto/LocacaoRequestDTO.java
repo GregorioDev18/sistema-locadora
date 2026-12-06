@@ -6,18 +6,52 @@ import java.util.List;
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 
-public record LocacaoRequestDTO(
+public class LocacaoRequestDTO {
 
-        @NotNull(message = "O cliente é obrigatório.")
-        Integer clienteId,
+    @NotNull(message = "O cliente é obrigatório.")
+    private Integer clienteId;
 
-        @NotNull(message = "A data de início é obrigatória.")
-        LocalDate dataInicio,
+    @NotNull(message = "A data de início é obrigatória.")
+    private LocalDate dataInicio;
 
-        @NotNull(message = "A data de fim é obrigatória.")
-        LocalDate dataFim,
+    @NotNull(message = "A data de fim é obrigatória.")
+    private LocalDate dataFim;
 
-        @NotEmpty(message = "Selecione ao menos um exemplar.")
-        List<@NotNull(message = "Código de exemplar inválido.") Integer> exemplares
-) {
+    @NotEmpty(message = "Informe ao menos um exemplar para a locação.")
+    private List<@NotNull(message = "Código de exemplar inválido.") Integer> exemplares;
+
+    public LocacaoRequestDTO() {
+    }
+
+    public Integer getClienteId() {
+        return clienteId;
+    }
+
+    public void setClienteId(Integer clienteId) {
+        this.clienteId = clienteId;
+    }
+
+    public LocalDate getDataInicio() {
+        return dataInicio;
+    }
+
+    public void setDataInicio(LocalDate dataInicio) {
+        this.dataInicio = dataInicio;
+    }
+
+    public LocalDate getDataFim() {
+        return dataFim;
+    }
+
+    public void setDataFim(LocalDate dataFim) {
+        this.dataFim = dataFim;
+    }
+
+    public List<Integer> getExemplares() {
+        return exemplares;
+    }
+
+    public void setExemplares(List<Integer> exemplares) {
+        this.exemplares = exemplares;
+    }
 }

@@ -36,9 +36,7 @@ public class ItemLocacao {
     public ItemLocacao() {
     }
 
-    public ItemLocacao(Locacao locacao, Exemplar exemplar, BigDecimal valor) {
-        this.id = new ItemLocacaoId(locacao.getId(), exemplar.getCodigoInterno());
-        this.locacao = locacao;
+    public ItemLocacao(Exemplar exemplar, BigDecimal valor) {
         this.exemplar = exemplar;
         this.valor = valor;
     }

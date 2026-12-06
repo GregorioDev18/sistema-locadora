@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 
 import BotaoVoltar from "../../components/BotaoVoltar";
 import { apiRequest } from "../../services/api";
@@ -9,44 +9,56 @@ import "./locacao.css";
 
 function DetalhesLocacao() {
   const { id } = useParams();
+  const [searchParams] = useSearchParams();
 
   const [locacao, setLocacao] = useState(null);
   const [carregando, setCarregando] = useState(true);
+  // Ação aguardando confirmação: "devolver", "cancelar" ou null
+  const [confirmando, setConfirmando] = useState(searchParams.get("acao"));
+  const [processando, setProcessando] = useState(false);
   const [erro, setErro] = useState("");
-  const [confirmando, setConfirmando] = useState(false);
-  const [cancelando, setCancelando] = useState(false);
+  const [mensagem, setMensagem] = useState("");
 
   useEffect(() => {
-    async function carregarLocacao() {
-      try {
-        setLocacao(await apiRequest(`/locacoes/${id}`));
-      } catch (error) {
-        setErro(error.message);
-      } finally {
-        setCarregando(false);
-      }
-    }
-
-    carregarLocacao();
+    apiRequest(`/locacoes/${id}`)
+      .then(setLocacao)
+      .catch((error) => setErro(error.message))
+      .finally(() => setCarregando(false));
   }, [id]);
 
-  async function cancelarLocacao() {
-    setCancelando(true);
+  const ACOES = {
+    devolver: {
+      permitido: locacao?.podeDevolver,
+      pergunta: `Confirma a devolução dos ${locacao?.quantidadeItens} exemplar(es) desta locação?`,
+      sucesso: "Devolução registrada. Os exemplares voltaram a ficar disponíveis.",
+    },
+    cancelar: {
+      permitido: locacao?.podeCancelar,
+      pergunta: `Confirma o cancelamento desta locação? Os ${locacao?.quantidadeItens} exemplar(es) voltarão a ficar disponíveis.`,
+      sucesso: "Locação cancelada. Os exemplares voltaram a ficar disponíveis.",
+    },
+  };
+  const acaoPendente = ACOES[confirmando]?.permitido ? confirmando : null;
+
+  async function executarAcao() {
+    setProcessando(true);
     try {
-      setLocacao(await apiRequest(`/locacoes/${id}/cancelar`, { method: "PATCH" }));
+      const atualizada = await apiRequest(`/locacoes/${id}/${acaoPendente}`, { method: "PATCH" });
+      setMensagem(ACOES[acaoPendente].sucesso);
+      setLocacao(atualizada);
+      setConfirmando(null);
       setErro("");
     } catch (error) {
       setErro(error.message);
     } finally {
-      setCancelando(false);
-      setConfirmando(false);
+      setProcessando(false);
     }
   }
 
   if (carregando) {
     return (
       <div className="pagina pagina-locacoes">
-        <p className="text-center mt-4">Carregando locação...</p>
+        <p className="text-center pt-4">Carregando locação...</p>
       </div>
     );
   }
@@ -54,9 +66,11 @@ function DetalhesLocacao() {
   if (!locacao) {
     return (
       <div className="pagina pagina-locacoes">
-        <div className="alert alert-danger m-3">{erro}</div>
-        <div className="ms-3">
-          <BotaoVoltar link="/locacoes" />
+        <div className="tabela">
+          <div className="card p-3">
+            <div className="alert alert-danger">{erro}</div>
+            <BotaoVoltar link="/locacoes" />
+          </div>
         </div>
       </div>
     );
@@ -71,56 +85,69 @@ function DetalhesLocacao() {
               Locação #{locacao.id} <BadgeSituacao situacao={locacao.situacao} />
             </h2>
 
-            {locacao.podeCancelar && !confirmando && (
-              <button className="btn btn-danger" onClick={() => setConfirmando(true)}>
-                Cancelar locação
-              </button>
+            {!acaoPendente && (
+              <div className="d-flex gap-2">
+                {locacao.podeDevolver && (
+                  <button className="btn btn-success" onClick={() => setConfirmando("devolver")}>
+                    Registrar devolução
+                  </button>
+                )}
+                {locacao.podeCancelar && (
+                  <button className="btn btn-danger" onClick={() => setConfirmando("cancelar")}>
+                    Cancelar locação
+                  </button>
+                )}
+              </div>
             )}
           </div>
 
-          {confirmando && (
+          {mensagem && <div className="alert alert-success">{mensagem}</div>}
+          {erro && <div className="alert alert-danger">{erro}</div>}
+
+          {acaoPendente && (
             <div className="alert alert-warning d-flex justify-content-between align-items-center gap-3">
-              <span>
-                Confirma o cancelamento? Os exemplares voltarão a ficar disponíveis.
-              </span>
+              <span>{ACOES[acaoPendente].pergunta}</span>
               <div className="d-flex gap-2">
                 <button
-                  className="btn btn-danger"
-                  onClick={cancelarLocacao}
-                  disabled={cancelando}
+                  className={`btn btn-sm ${acaoPendente === "devolver" ? "btn-success" : "btn-danger"}`}
+                  onClick={executarAcao}
+                  disabled={processando}
                 >
-                  {cancelando ? "Cancelando..." : "Sim, cancelar"}
+                  {processando ? "Salvando..." : "Confirmar"}
                 </button>
                 <button
-                  className="btn btn-secondary"
-                  onClick={() => setConfirmando(false)}
-                  disabled={cancelando}
+                  className="btn btn-dark btn-sm"
+                  onClick={() => setConfirmando(null)}
+                  disabled={processando}
                 >
-                  Não
+                  Voltar
                 </button>
               </div>
             </div>
           )}
 
-          {erro && <div className="alert alert-danger">{erro}</div>}
+          <div className="row">
+            <dl className="row col-lg-6 locacao-detalhes mb-0">
+              <dt className="col-sm-5">Cliente</dt>
+              <dd className="col-sm-7">
+                <Link to={`/detalhes-cliente/${locacao.clienteId}`}>{locacao.clienteNome}</Link>
+              </dd>
 
-          <dl className="row locacao-detalhes mb-0">
-            <dt className="col-sm-3">Cliente</dt>
-            <dd className="col-sm-9">
-              {locacao.clienteNome} ({locacao.clienteCpf})
-            </dd>
+              <dt className="col-sm-5">CPF</dt>
+              <dd className="col-sm-7">{locacao.clienteCpf}</dd>
+            </dl>
 
-            <dt className="col-sm-3">Período</dt>
-            <dd className="col-sm-9">
-              {formatarData(locacao.dataInicio)} a {formatarData(locacao.dataFim)} (
-              {locacao.quantidadeDiarias}{" "}
-              {locacao.quantidadeDiarias === 1 ? "diária" : "diárias"})
-            </dd>
-          </dl>
+            <dl className="row col-lg-6 locacao-detalhes mb-0">
+              <dt className="col-sm-5">Período</dt>
+              <dd className="col-sm-7">
+                {formatarData(locacao.dataInicio)} a {formatarData(locacao.dataFim)}
+              </dd>
+            </dl>
+          </div>
         </div>
 
         <div className="card p-3">
-          <h2 className="mb-3">Itens</h2>
+          <h2 className="locacao-secao">Itens</h2>
 
           <div className="table-responsive">
             <table className="table table-striped table-hover align-middle">
@@ -128,24 +155,28 @@ function DetalhesLocacao() {
                 <tr>
                   <th>Exemplar</th>
                   <th>Mídia</th>
+                  <th>Tipo</th>
+                  <th>Classificação</th>
                   <th className="text-end">Valor</th>
                 </tr>
               </thead>
-
               <tbody>
                 {locacao.itens.map((item) => (
                   <tr key={item.exemplarCodigoInterno}>
-                    <td>{item.exemplarCodigoInterno}</td>
-                    <td>{item.midiaTitulo}</td>
-                    <td className="text-end">{formatarMoeda(item.valor)}</td>
+                    <td>#{item.exemplarCodigoInterno}</td>
+                    <td>
+                      <Link to={`/detalhes-midia/${item.midiaId}`}>{item.midiaTitulo}</Link>
+                    </td>
+                    <td>{item.tipoDescricao}</td>
+                    <td>{item.classificacaoInternaDescricao}</td>
+                    <td className="text-end text-nowrap">{formatarMoeda(item.valor)}</td>
                   </tr>
                 ))}
               </tbody>
-
               <tfoot>
                 <tr>
-                  <th colSpan={2} className="text-end">Total</th>
-                  <th className="text-end">{formatarMoeda(locacao.valorTotal)}</th>
+                  <th colSpan={4} className="text-end">Total</th>
+                  <th className="text-end text-nowrap">{formatarMoeda(locacao.valorTotal)}</th>
                 </tr>
               </tfoot>
             </table>

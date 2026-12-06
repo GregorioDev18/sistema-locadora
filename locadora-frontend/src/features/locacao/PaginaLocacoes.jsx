@@ -4,12 +4,12 @@ import { Link, useNavigate } from "react-router-dom";
 import BotaoVoltar from "../../components/BotaoVoltar";
 import { apiRequest } from "../../services/api";
 import BadgeSituacao from "./BadgeSituacao";
-import { formatarData, formatarMoeda } from "./utils";
+import { formatarData, formatarMoeda, SITUACOES } from "./utils";
 import "./locacao.css";
 
 const FILTROS_INICIAIS = {
-  clienteId: "",
-  cancelada: "",
+  cliente: "",
+  situacao: "",
   dataDe: "",
   dataAte: "",
 };
@@ -31,7 +31,6 @@ function PaginaLocacoes() {
   const navigate = useNavigate();
 
   const [locacoes, setLocacoes] = useState([]);
-  const [clientes, setClientes] = useState([]);
   const [filtros, setFiltros] = useState(FILTROS_INICIAIS);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
@@ -48,22 +47,10 @@ function PaginaLocacoes() {
   }
 
   useEffect(() => {
-    async function carregarDadosIniciais() {
-      try {
-        const [dadosLocacoes, dadosClientes] = await Promise.all([
-          apiRequest("/locacoes"),
-          apiRequest("/clientes"),
-        ]);
-        setLocacoes(dadosLocacoes);
-        setClientes(dadosClientes);
-      } catch (error) {
-        setErro(error.message);
-      } finally {
-        setCarregando(false);
-      }
-    }
-
-    carregarDadosIniciais();
+    apiRequest("/locacoes")
+      .then(setLocacoes)
+      .catch((error) => setErro(error.message))
+      .finally(() => setCarregando(false));
   }, []);
 
   function alterarFiltro(event) {
@@ -97,35 +84,31 @@ function PaginaLocacoes() {
           <form className="locacao-filtros mb-3" onSubmit={pesquisar}>
             <div className="row g-2">
               <div className="col-md-3">
-                <label htmlFor="filtroCliente" className="form-label">Cliente</label>
-                <select
+                <label htmlFor="filtroCliente" className="form-label">Cliente (nome ou CPF)</label>
+                <input
+                  type="text"
                   id="filtroCliente"
-                  name="clienteId"
-                  className="form-select form-select-sm"
-                  value={filtros.clienteId}
+                  name="cliente"
+                  className="form-control form-control-sm"
+                  value={filtros.cliente}
                   onChange={alterarFiltro}
-                >
-                  <option value="">Todos</option>
-                  {clientes.map((cliente) => (
-                    <option key={cliente.id} value={cliente.id}>
-                      {cliente.nomeCompleto} ({cliente.cpf})
-                    </option>
-                  ))}
-                </select>
+                />
               </div>
 
               <div className="col-md-2">
                 <label htmlFor="filtroSituacao" className="form-label">Situação</label>
                 <select
                   id="filtroSituacao"
-                  name="cancelada"
+                  name="situacao"
                   className="form-select form-select-sm"
-                  value={filtros.cancelada}
+                  value={filtros.situacao}
                   onChange={alterarFiltro}
                 >
                   <option value="">Todas</option>
-                  <option value="false">Não canceladas</option>
-                  <option value="true">Canceladas</option>
+                  <option value="ATIVA">Ativas (não canceladas)</option>
+                  {Object.entries(SITUACOES).map(([valor, info]) => (
+                    <option key={valor} value={valor}>{info.rotulo}</option>
+                  ))}
                 </select>
               </div>
 
@@ -173,12 +156,12 @@ function PaginaLocacoes() {
               <table className="table table-striped table-hover align-middle">
                 <thead>
                   <tr>
-                    <th>Nº</th>
+                    <th>Locação</th>
                     <th>Cliente</th>
                     <th>Início</th>
                     <th>Fim</th>
                     <th className="text-center">Itens</th>
-                    <th className="text-end">Valor total</th>
+                    <th className="text-end">Valor</th>
                     <th className="text-center">Situação</th>
                     <th className="text-center">Ações</th>
                   </tr>
@@ -189,20 +172,37 @@ function PaginaLocacoes() {
                     locacoes.map((locacao) => (
                       <tr key={locacao.id}>
                         <td>#{locacao.id}</td>
-                        <td>{locacao.clienteNome}</td>
+                        <td>
+                          {locacao.clienteNome}
+                          <div className="small text-secondary">{locacao.clienteCpf}</div>
+                        </td>
                         <td>{formatarData(locacao.dataInicio)}</td>
                         <td>{formatarData(locacao.dataFim)}</td>
                         <td className="text-center">{locacao.quantidadeItens}</td>
-                        <td className="text-end">{formatarMoeda(locacao.valorTotal)}</td>
+                        <td className="text-end text-nowrap">{formatarMoeda(locacao.valorTotal)}</td>
                         <td className="text-center">
                           <BadgeSituacao situacao={locacao.situacao} />
                         </td>
-                        <td className="text-center">
+                        <td className="text-center text-nowrap">
                           <button
-                            className="btn btn-dark"
+                            className="btn btn-dark me-2"
                             onClick={() => navigate(`/detalhes-locacao/${locacao.id}`)}
                           >
                             Detalhes
+                          </button>
+                          <button
+                            className="btn btn-success me-2"
+                            disabled={!locacao.podeDevolver}
+                            onClick={() => navigate(`/detalhes-locacao/${locacao.id}?acao=devolver`)}
+                          >
+                            Devolver
+                          </button>
+                          <button
+                            className="btn btn-danger"
+                            disabled={!locacao.podeCancelar}
+                            onClick={() => navigate(`/detalhes-locacao/${locacao.id}?acao=cancelar`)}
+                          >
+                            Cancelar
                           </button>
                         </td>
                       </tr>
