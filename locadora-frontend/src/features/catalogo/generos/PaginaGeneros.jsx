@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Tabela from "../../../components/Tabela";
 import { apiRequest } from "../../../services/api";
 
@@ -6,6 +7,7 @@ function PaginaGeneros() {
   const [generos, setGeneros] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
+  const navigate = useNavigate();
 
   async function carregarGeneros() {
     try {
@@ -24,7 +26,7 @@ function PaginaGeneros() {
   }, []);
 
   function alterarGenero(genero) {
-    console.log("Alterar gênero:", genero);
+    navigate(`/alterar-genero/${genero.id}`);
   }
 
   async function excluirGenero(id) {

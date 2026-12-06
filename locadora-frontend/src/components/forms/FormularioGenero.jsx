@@ -1,0 +1,56 @@
+
+import { useState } from "react";
+
+function FormularioGenero({ titulo, descricaoInicial = "", onSalvar, onCancelar }) {
+  const [descricao, setDescricao] = useState(descricaoInicial);
+
+  function handleSubmit(event) {
+    event.preventDefault();
+
+    onSalvar({ descricao });
+  }
+
+  return (
+    <div className="tabela">
+      <div className="card p-3">
+        <div className="mb-3">
+          <h2>{titulo}</h2>
+        </div>
+
+        <form onSubmit={handleSubmit}>
+          <div className="mb-3">
+            <label htmlFor="descricao" className="form-label">
+              Descrição
+            </label>
+
+            <input
+              type="text"
+              id="descricao"
+              className="form-control"
+              value={descricao}
+              onChange={(event) => setDescricao(event.target.value)}
+              maxLength={45}
+              required
+            />
+          </div>
+
+          <div className="d-flex gap-2 mb-3">
+            <button type="submit" className="btn btn-danger btn-alterar">
+              Salvar
+            </button>
+
+            <button
+              type="button"
+              className="btn btn-danger"
+              onClick={onCancelar}
+            >
+              Cancelar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+export default FormularioGenero;

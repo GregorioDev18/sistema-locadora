@@ -31,14 +31,14 @@ function Tabela({ titulo, colunas, dados, linkAdicionar, linkVoltar, onAlterar, 
 
                     <td className="text-center">
                       <button
-                        className="btn btn-danger btn-alterar btn-sm me-2"
+                        className="btn btn-danger btn-alterar me-2"
                         onClick={() => onAlterar(item)}
                       >
                         Alterar
                       </button>
 
                       <button
-                        className="btn btn-danger btn-sm"
+                        className="btn btn-danger"
                         onClick={() => onExcluir(item.id)}
                       >
                         Excluir
