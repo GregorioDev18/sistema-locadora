@@ -31,6 +31,11 @@ import DetalhesMidia from "../features/midia/midias/DetalhesMidia";
 import AdicionarExemplar from "../features/midia/exemplares/AdicionarExemplar";
 import AlterarExemplar from "../features/midia/exemplares/AlterarExemplar";
 import ExcluirExemplar from "../features/midia/exemplares/ExcluirExemplar";
+import PaginaClientes from "../features/clientes/PaginaClientes";
+import AdicionarCliente from "../features/clientes/AdicionarCliente";
+import AlterarCliente from "../features/clientes/AlterarCliente";
+import ExcluirCliente from "../features/clientes/ExcluirCliente";
+import DetalhesCliente from "../features/clientes/DetalhesCliente";
 
 function AppRoutes() {
   return (
@@ -68,6 +73,11 @@ function AppRoutes() {
           <Route path="/adicionar-exemplar/:midiaId" element={<AdicionarExemplar />} />
           <Route path="/alterar-exemplar/:midiaId/:codigo" element={<AlterarExemplar />} />
           <Route path="/excluir-exemplar/:midiaId/:codigo" element={<ExcluirExemplar />} />
+          <Route path="/clientes" element={<PaginaClientes />} />
+          <Route path="/adicionar-cliente" element={<AdicionarCliente />} />
+          <Route path="/alterar-cliente/:id" element={<AlterarCliente />} />
+          <Route path="/excluir-cliente/:id" element={<ExcluirCliente />} />
+          <Route path="/detalhes-cliente/:id" element={<DetalhesCliente />} />
         </Route>
       </Routes>
     </BrowserRouter>
