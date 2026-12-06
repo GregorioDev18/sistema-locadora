@@ -175,7 +175,7 @@ function PaginaClientes() {
                 </select>
               </div>
 
-              <div className="col-md-2 d-flex align-items-end gap-2">
+              <div className="col-md-auto d-flex align-items-end gap-2">
                 <button type="submit" className="btn btn-danger btn-alterar btn-sm">
                   Pesquisar
                 </button>

@@ -96,7 +96,7 @@ function PaginaLocacoes() {
 
           <form className="locacao-filtros mb-3" onSubmit={pesquisar}>
             <div className="row g-2">
-              <div className="col-md-4">
+              <div className="col-md-3">
                 <label htmlFor="filtroCliente" className="form-label">Cliente</label>
                 <select
                   id="filtroCliente"
@@ -153,7 +153,7 @@ function PaginaLocacoes() {
                 />
               </div>
 
-              <div className="col-md-2 d-flex align-items-end gap-2">
+              <div className="col-md-auto d-flex align-items-end gap-2">
                 <button type="submit" className="btn btn-danger btn-alterar btn-sm">
                   Pesquisar
                 </button>
