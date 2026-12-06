@@ -1,4 +1,4 @@
-import RetroCard from "../../../components/CardRetro";
+import RetroCard from "../../components/CardRetro";
 
 function PaginaInicio() {
   return (

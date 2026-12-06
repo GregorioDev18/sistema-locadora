@@ -1,7 +1,7 @@
 function MainHeader() {
   return (
     <header id="header" className="header fixed-top">
-      <h1>Sistema Locadora</h1>
+      <h1><a href="/">Sistema Locadora</a></h1>
     </header>
   );
 }

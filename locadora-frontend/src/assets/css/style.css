@@ -13,14 +13,27 @@
   --background-color-dark: #000000;
   --text-color-dark: #444444;
   --text-color-light: #ffffff;
-  --heading-color: #191919;
+  --text-color-hover: #e6d7d7;
+  --heading-color: #131212;
   --low-emphasis-text: #9e9e9e;
   --accent-color: #ff0000;
+  --accent-color-hover: #ff2222;
 }
 
 /* Estilo Geral */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--heading-font);
+  color: var(--heading-color);
+}
+
+a {
+  text-decoration: none;
+  color: var(--accent-color);
+  transition: transform 0.3s ease;
+}
+
+a:hover {
+  color: var(--accent-color-hover);
 }
 
 /* Container principal */
@@ -60,6 +73,14 @@ header h1 {
 /* Imagens de fundo */
 .pagina-inicio {
   background-image: url('/svgs/main-background.svg');
+}
+
+.pagina-catalogo {
+  background-image: url('/svgs/fundo-vermelho.svg');
+}
+
+.pagina-generos {
+  background-image: url('/svgs/pipoca.svg');
 }
 
 /* Decoração de fita de filme retrô */
@@ -107,6 +128,11 @@ header h1 {
   font-weight: bold;
   text-align: center;
   font-size: 1.5rem;
+  transition: transform 0.3s ease;
+}
+
+.retro-card a:hover {
+  color: var(--text-color-hover);
 }
 
 .retro-card:hover {
@@ -134,4 +160,17 @@ header h1 {
     width: 65vw;
     max-width: 280px;
   }
+}
+
+/* Tabelas */
+.tabela {
+  width: fit-content;
+  max-width: 100%;
+  min-width: 50%;
+  padding: 2rem 1rem;
+}
+
+.tabela .table-responsive {
+  max-width: 100%;
+  overflow-x: auto;
 }
