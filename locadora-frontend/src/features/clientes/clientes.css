@@ -1,7 +1,7 @@
 /* Estilos do módulo Clientes */
 
 .pagina-clientes {
-  background-image: url("/svgs/fundo-vermelho.svg");
+  background-image: url("/svgs/fundo-clientes.svg");
 }
 
 .cliente-filtros .form-label {
