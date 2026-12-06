@@ -36,6 +36,9 @@ import AdicionarCliente from "../features/clientes/AdicionarCliente";
 import AlterarCliente from "../features/clientes/AlterarCliente";
 import ExcluirCliente from "../features/clientes/ExcluirCliente";
 import DetalhesCliente from "../features/clientes/DetalhesCliente";
+import PaginaLocacoes from "../features/locacao/PaginaLocacoes";
+import NovaLocacao from "../features/locacao/NovaLocacao";
+import DetalhesLocacao from "../features/locacao/DetalhesLocacao";
 
 function AppRoutes() {
   return (
@@ -78,6 +81,9 @@ function AppRoutes() {
           <Route path="/alterar-cliente/:id" element={<AlterarCliente />} />
           <Route path="/excluir-cliente/:id" element={<ExcluirCliente />} />
           <Route path="/detalhes-cliente/:id" element={<DetalhesCliente />} />
+          <Route path="/locacoes" element={<PaginaLocacoes />} />
+          <Route path="/nova-locacao" element={<NovaLocacao />} />
+          <Route path="/detalhes-locacao/:id" element={<DetalhesLocacao />} />
         </Route>
       </Routes>
     </BrowserRouter>

@@ -1,0 +1,28 @@
+/* Estilos do módulo Locações */
+
+.pagina-locacoes {
+  background-image: url("/svgs/fundo-caveira.svg");
+}
+
+.locacao-filtros .form-label,
+.locacao-form .form-label {
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+
+.locacao-detalhes dt {
+  font-weight: 600;
+}
+
+.locacao-detalhes dd {
+  margin-bottom: 0.5rem;
+}
+
+.locacao-exemplares {
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+.locacao-total {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
