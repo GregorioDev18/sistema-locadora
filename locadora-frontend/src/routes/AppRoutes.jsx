@@ -18,7 +18,7 @@ function AppRoutes() {
           <Route path="/generos" element={<PaginaGeneros />} />
           <Route path="/adicionar-genero" element={<AdicionarGenero />} />
           <Route path="/alterar-genero/:id" element={<AlterarGenero />} />
-          <Route path="/excluir-genero" element={<ExcluirGenero />} />
+          <Route path="/excluir-genero/:id" element={<ExcluirGenero />} />
           <Route path="/atores" element={<PaginaAtores />} />
         </Route>
       </Routes>

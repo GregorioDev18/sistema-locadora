@@ -29,8 +29,8 @@ function PaginaGeneros() {
     navigate(`/alterar-genero/${genero.id}`);
   }
 
-  async function excluirGenero(id) {
-    console.log("Excluir gênero:", id);
+  function excluirGenero(genero) {
+    navigate(`/excluir-genero/${genero.id}`);
   }
 
   return (

@@ -43,7 +43,7 @@ function AlterarGenero() {
   return (
     <div className="pagina pagina-generos">
       {carregando ? (
-        <p className="text-center mt-4">Carregando gênero...</p>
+        <p className="text-center mt-4">Carregando Gênero...</p>
       ) : erro && !genero ? (
         <div className="alert alert-danger mt-3">{erro}</div>
       ) : (
@@ -51,7 +51,7 @@ function AlterarGenero() {
           {erro && <div className="alert alert-danger">{erro}</div>}
 
           <FormularioGenero
-            titulo="Alterar gênero"
+            titulo="Alterar Gênero"
             descricaoInicial={genero.descricao}
             onSalvar={alterarGenero}
             onCancelar={() => navigate("/generos")}

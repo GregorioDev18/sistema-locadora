@@ -1,7 +1,12 @@
-
 import { useState } from "react";
 
-function FormularioGenero({ titulo, descricaoInicial = "", onSalvar, onCancelar }) {
+function FormularioGenero({
+  titulo,
+  descricaoInicial = "",
+  somenteLeitura = false,
+  onSalvar,
+  onCancelar,
+}) {
   const [descricao, setDescricao] = useState(descricaoInicial);
 
   function handleSubmit(event) {
@@ -31,12 +36,35 @@ function FormularioGenero({ titulo, descricaoInicial = "", onSalvar, onCancelar 
               onChange={(event) => setDescricao(event.target.value)}
               maxLength={45}
               required
+              readOnly={somenteLeitura}
             />
           </div>
 
+          {!somenteLeitura && (
+            <div className="d-flex gap-2 mb-3">
+              <button type="submit" className="btn btn-danger btn-alterar">
+                Salvar
+              </button>
+
+              <button
+                type="button"
+                className="btn btn-danger"
+                onClick={onCancelar}
+              >
+                Cancelar
+              </button>
+            </div>
+          )}
+        </form>
+
+        {somenteLeitura && (
           <div className="d-flex gap-2 mb-3">
-            <button type="submit" className="btn btn-danger btn-alterar">
-              Salvar
+            <button
+              type="button"
+              className="btn btn-danger btn-alterar"
+              onClick={onSalvar}
+            >
+              Excluir
             </button>
 
             <button
@@ -47,7 +75,7 @@ function FormularioGenero({ titulo, descricaoInicial = "", onSalvar, onCancelar 
               Cancelar
             </button>
           </div>
-        </form>
+        )}
       </div>
     </div>
   );

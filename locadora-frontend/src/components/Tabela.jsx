@@ -1,7 +1,15 @@
 import BotaoAdicionar from "./BotaoAdicionar";
 import BotaoVoltar from "./BotaoVoltar";
 
-function Tabela({ titulo, colunas, dados, linkAdicionar, linkVoltar, onAlterar, onExcluir }) {
+function Tabela({
+  titulo,
+  colunas,
+  dados,
+  linkAdicionar,
+  linkVoltar,
+  onAlterar,
+  onExcluir,
+}) {
   return (
     <div className="tabela">
       <div className="card p-3">
@@ -39,7 +47,7 @@ function Tabela({ titulo, colunas, dados, linkAdicionar, linkVoltar, onAlterar, 
 
                       <button
                         className="btn btn-danger"
-                        onClick={() => onExcluir(item.id)}
+                        onClick={() => onExcluir(item)}
                       >
                         Excluir
                       </button>
@@ -56,7 +64,7 @@ function Tabela({ titulo, colunas, dados, linkAdicionar, linkVoltar, onAlterar, 
             </tbody>
           </table>
         </div>
-        <BotaoVoltar link={linkVoltar}/>
+        <BotaoVoltar link={linkVoltar} />
       </div>
     </div>
   );
