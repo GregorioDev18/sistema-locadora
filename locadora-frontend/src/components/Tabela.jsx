@@ -31,7 +31,7 @@ function Tabela({ titulo, colunas, dados, onAlterar, onExcluir }) {
 
                     <td className="text-center">
                       <button
-                        className="btn btn-warning btn-sm me-2"
+                        className="btn btn-danger btn-alterar btn-sm me-2"
                         onClick={() => onAlterar(item)}
                       >
                         Alterar

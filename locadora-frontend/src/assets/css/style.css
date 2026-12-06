@@ -18,6 +18,8 @@
   --low-emphasis-text: #9e9e9e;
   --accent-color: #ff0000;
   --accent-color-hover: #c90b0b;
+  --contrast-color: rgb(231, 190, 5);
+  --contrast-color-hover: rgb(189, 155, 5);
 }
 
 /* Estilo Geral */
@@ -39,6 +41,16 @@ a {
 
 a:hover {
   color: var(--accent-color-hover);
+}
+
+.btn-alterar {
+  background-color: var(--contrast-color);
+  border-color: var(--contrast-color);
+}
+
+.btn-alterar:hover {
+  background-color: var(--contrast-color-hover);
+  border-color: var(--contrast-color-hover);
 }
 
 .btn-voltar a {
