@@ -52,7 +52,12 @@ function PaginaAtores() {
             { campo: "sobrenome", titulo: "Sobrenome" },
             { campo: "dataEstreia", titulo: "Data de estreia" },
           ]}
-          dados={atores}
+          dados={atores.map((ator) => ({
+            ...ator,
+            dataEstreia: ator.dataEstreia
+              ? ator.dataEstreia.split("-").reverse().join("/")
+              : "",
+          }))}
           onAlterar={alterarAtor}
           onExcluir={excluirAtor}
         />

@@ -61,6 +61,14 @@ a:hover {
   color: var(--accent-color-hover);
 }
 
+.btn-voltar-inicio a {
+  color: var(--text-color-light);
+}
+
+.btn-voltar-inicio a:hover {
+  color: var(--text-color-hover);
+}
+
 /* Container principal */
 .main-container {
   min-height: 100vh;

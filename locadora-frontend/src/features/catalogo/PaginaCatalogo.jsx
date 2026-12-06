@@ -1,3 +1,4 @@
+import BotaoVoltar from "../../components/BotaoVoltar";
 import RetroCard from "../../components/CardRetro";
 
 function PaginaCatalogo() {
@@ -14,6 +15,10 @@ function PaginaCatalogo() {
           imagem="/images/sexta-feira-13.avif"
           link="/generos"
         />
+
+        <div className="w-100 d-flex justify-content-center btn-voltar-inicio">
+          <BotaoVoltar link="/" />
+        </div>
       </div>
     </div>
   );
