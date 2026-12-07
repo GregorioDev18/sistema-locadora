@@ -9,6 +9,21 @@
   margin-bottom: 0.25rem;
 }
 
+/* Detalhes em duas colunas. Usa grid (e não row/col do Bootstrap) para o
+   card ficar do tamanho do conteúdo, como nas demais telas. */
+.midia-detalhes-colunas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: 3rem;
+}
+
+.midia-detalhes {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  column-gap: 1.5rem;
+}
+
 .midia-detalhes dt {
   font-weight: 600;
 }

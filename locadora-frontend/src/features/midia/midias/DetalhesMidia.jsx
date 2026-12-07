@@ -79,45 +79,49 @@ function DetalhesMidia() {
             </div>
           </div>
 
-          <dl className="row midia-detalhes mb-0">
-            <dt className="col-sm-4">ID</dt>
-            <dd className="col-sm-8">{midia.id}</dd>
+          <div className="midia-detalhes-colunas">
+            <dl className="midia-detalhes mb-0">
+              <dt>ID</dt>
+              <dd>{midia.id}</dd>
 
-            <dt className="col-sm-4">Ano de lançamento</dt>
-            <dd className="col-sm-8">{midia.anoLancamento}</dd>
+              <dt>Ano de lançamento</dt>
+              <dd>{midia.anoLancamento}</dd>
 
-            <dt className="col-sm-4">Código de barras</dt>
-            <dd className="col-sm-8">{midia.codigoBarras}</dd>
+              <dt>Código de barras</dt>
+              <dd>{midia.codigoBarras}</dd>
 
-            <dt className="col-sm-4">Duração</dt>
-            <dd className="col-sm-8">{midia.duracaoEmMinutos} minutos</dd>
+              <dt>Duração</dt>
+              <dd>{midia.duracaoEmMinutos} minutos</dd>
 
-            <dt className="col-sm-4">Gênero</dt>
-            <dd className="col-sm-8">{midia.generoDescricao}</dd>
+              <dt>Gênero</dt>
+              <dd>{midia.generoDescricao}</dd>
 
-            <dt className="col-sm-4">Ator principal</dt>
-            <dd className="col-sm-8">{midia.atorPrincipalNome}</dd>
+              <dt>Tipo</dt>
+              <dd>{midia.tipoDescricao}</dd>
+            </dl>
 
-            <dt className="col-sm-4">Ator coadjuvante</dt>
-            <dd className="col-sm-8">{midia.atorCoadjuvanteNome}</dd>
+            <dl className="midia-detalhes mb-0">
+              <dt>Ator principal</dt>
+              <dd>{midia.atorPrincipalNome}</dd>
 
-            <dt className="col-sm-4">Tipo</dt>
-            <dd className="col-sm-8">{midia.tipoDescricao}</dd>
+              <dt>Ator coadjuvante</dt>
+              <dd>{midia.atorCoadjuvanteNome}</dd>
 
-            <dt className="col-sm-4">Classificação etária</dt>
-            <dd className="col-sm-8">{midia.classificacaoEtariaDescricao}</dd>
+              <dt>Classificação etária</dt>
+              <dd>{midia.classificacaoEtariaDescricao}</dd>
 
-            <dt className="col-sm-4">Classificação interna</dt>
-            <dd className="col-sm-8">{midia.classificacaoInternaDescricao}</dd>
+              <dt>Classificação interna</dt>
+              <dd>{midia.classificacaoInternaDescricao}</dd>
 
-            <dt className="col-sm-4">Valor do aluguel</dt>
-            <dd className="col-sm-8">
-              {Number(midia.valorAluguel).toLocaleString("pt-BR", {
-                style: "currency",
-                currency: "BRL",
-              })}
-            </dd>
-          </dl>
+              <dt>Valor do aluguel</dt>
+              <dd>
+                {Number(midia.valorAluguel).toLocaleString("pt-BR", {
+                  style: "currency",
+                  currency: "BRL",
+                })}
+              </dd>
+            </dl>
+          </div>
         </div>
 
         <div className="card p-3">
