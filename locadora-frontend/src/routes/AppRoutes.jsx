@@ -36,6 +36,14 @@ import AdicionarCliente from "../features/clientes/AdicionarCliente";
 import AlterarCliente from "../features/clientes/AlterarCliente";
 import ExcluirCliente from "../features/clientes/ExcluirCliente";
 import DetalhesCliente from "../features/clientes/DetalhesCliente";
+import PaginaEstados from "../features/clientes/estados/PaginaEstados";
+import AdicionarEstado from "../features/clientes/estados/AdicionarEstado";
+import AlterarEstado from "../features/clientes/estados/AlterarEstado";
+import ExcluirEstado from "../features/clientes/estados/ExcluirEstado";
+import PaginaCidades from "../features/clientes/cidades/PaginaCidades";
+import AdicionarCidade from "../features/clientes/cidades/AdicionarCidade";
+import AlterarCidade from "../features/clientes/cidades/AlterarCidade";
+import ExcluirCidade from "../features/clientes/cidades/ExcluirCidade";
 import PaginaLocacoes from "../features/locacao/PaginaLocacoes";
 import NovaLocacao from "../features/locacao/NovaLocacao";
 import DetalhesLocacao from "../features/locacao/DetalhesLocacao";
@@ -81,6 +89,14 @@ function AppRoutes() {
           <Route path="/alterar-cliente/:id" element={<AlterarCliente />} />
           <Route path="/excluir-cliente/:id" element={<ExcluirCliente />} />
           <Route path="/detalhes-cliente/:id" element={<DetalhesCliente />} />
+          <Route path="/estados" element={<PaginaEstados />} />
+          <Route path="/adicionar-estado" element={<AdicionarEstado />} />
+          <Route path="/alterar-estado/:id" element={<AlterarEstado />} />
+          <Route path="/excluir-estado/:id" element={<ExcluirEstado />} />
+          <Route path="/cidades" element={<PaginaCidades />} />
+          <Route path="/adicionar-cidade" element={<AdicionarCidade />} />
+          <Route path="/alterar-cidade/:id" element={<AlterarCidade />} />
+          <Route path="/excluir-cidade/:id" element={<ExcluirCidade />} />
           <Route path="/locacoes" element={<PaginaLocacoes />} />
           <Route path="/nova-locacao" element={<NovaLocacao />} />
           <Route path="/detalhes-locacao/:id" element={<DetalhesLocacao />} />

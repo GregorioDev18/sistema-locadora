@@ -9,4 +9,8 @@ import com.locadora.locadora_backend.cliente.entity.Estado;
 public interface EstadoRepository extends JpaRepository<Estado, Integer> {
 
     List<Estado> findAllByOrderByNomeAsc();
+
+    boolean existsBySiglaIgnoreCase(String sigla);
+
+    boolean existsBySiglaIgnoreCaseAndIdNot(String sigla, Integer id);
 }

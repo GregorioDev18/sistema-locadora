@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import BotaoAdicionar from "../../components/BotaoAdicionar";
 import BotaoVoltar from "../../components/BotaoVoltar";
@@ -108,7 +108,15 @@ function PaginaClientes() {
         <div className="card p-3">
           <div className="d-flex mb-3 justify-content-between align-items-center">
             <h2>Clientes</h2>
-            <BotaoAdicionar link="/adicionar-cliente" />
+            <div className="d-flex gap-4 align-items-center">
+              <h5>
+                <Link to="/estados">Estados</Link>
+              </h5>
+              <h5>
+                <Link to="/cidades">Cidades</Link>
+              </h5>
+              <BotaoAdicionar link="/adicionar-cliente" />
+            </div>
           </div>
 
           <form className="cliente-filtros mb-3" onSubmit={pesquisar}>

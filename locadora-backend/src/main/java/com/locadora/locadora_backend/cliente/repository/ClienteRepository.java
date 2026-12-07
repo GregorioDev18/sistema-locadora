@@ -19,6 +19,9 @@ public interface ClienteRepository extends JpaRepository<Cliente, Integer> {
 
     boolean existsByEmailIgnoreCaseAndIdNot(String email, Integer id);
 
+    /** Usado para impedir a exclusão de uma cidade que ainda tem clientes. */
+    boolean existsByCidadeId(Integer cidadeId);
+
     /**
      * Pesquisa com filtros opcionais: parâmetros nulos são ignorados.
      * O nome procura em nome, sobrenome e nome completo.
