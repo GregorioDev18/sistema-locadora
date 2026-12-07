@@ -5,7 +5,7 @@ spring:
   datasource:
     url: jdbc:mariadb://localhost:3306/locacao_midias?createDatabaseIfNotExist=true
     username: root
-    password: root
+    password:
     driver-class-name: org.mariadb.jdbc.Driver
 
   jpa:
